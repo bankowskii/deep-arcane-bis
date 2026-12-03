@@ -1,1 +1,219 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Дип Аркан — пре-рейд BiS мага, WoW Forever</title>
+  <meta name="description" content="Интерактивный пре-рейд BiS для Дип Аркан мага в WoW Forever." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Manrope:wght@400;500;600&display=swap" />
+  <script>
+    const whTooltips = { colorLinks: true, iconizeLinks: true, renameLinks: true, locale: "ruRU" };
+  </script>
+  <script src="https://wow.zamimg.com/widgets/power.js"></script>
+  <style>
+    :root {
+      --bg: #12130f;
+      --surface: #1c1e18;
+      --fg: #f3efe4;
+      --muted: #a39c8c;
+      --line: #34362c;
+      --gold: #d7b36a;
+      --ink: #1a160e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: Manrope, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 64rem; margin: 0 auto; padding: 2rem 1rem 3rem; }
+    h1, h2 { font-family: Literata, Georgia, serif; text-wrap: balance; font-weight: 500; }
+    h1 { font-size: 3rem; line-height: 1.05; margin: 0.6rem 0 0; }
+    p { text-wrap: pretty; }
+    .kicker { color: var(--gold); letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.75rem; margin: 0; }
+    .lede { color: var(--muted); max-width: 40rem; line-height: 1.55; }
+    .bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 0.5rem; }
+    .bar > span { display: block; height: 100%; background: var(--gold); }
+    .row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; align-items: center; }
+    .seg, .ghost {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 99px;
+      min-height: 44px;
+      padding: 0 1rem;
+      font: inherit;
+      cursor: pointer;
+    }
+    .seg.on { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+    .panel, .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+    }
+    .panel { margin-top: 1.2rem; padding: 1rem 1.1rem; }
+    .stats { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0.8rem 0 0; list-style: none; }
+    .stats li { border: 1px solid var(--line); border-radius: 99px; padding: 0.2rem 0.7rem; font-size: 0.9rem; }
+    .stats b { color: var(--gold); font-weight: 500; }
+    .list { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 1.2rem; }
+    .card { display: flex; }
+    .mark {
+      width: 3.5rem;
+      flex: none;
+      border: 0;
+      border-right: 1px solid var(--line);
+      background: transparent;
+      color: transparent;
+      cursor: pointer;
+    }
+    .mark i {
+      width: 1.4rem; height: 1.4rem; border-radius: 99px; border: 1px solid var(--line);
+      display: inline-flex; align-items: center; justify-content: center; font-style: normal;
+    }
+    .mark.on { color: var(--ink); }
+    .mark.on i { background: var(--gold); border-color: var(--gold); }
+    .body { padding: 0.9rem 1rem 1rem; min-width: 0; }
+    .slot { color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.72rem; margin: 0; }
+    .tag { color: var(--muted); font-size: 0.75rem; margin-left: 0.6rem; }
+    .src, .alt { color: var(--muted); font-size: 0.92rem; line-height: 1.5; margin: 0.35rem 0 0; }
+    .ench { font-size: 0.92rem; margin: 0.45rem 0 0; }
+    .have { color: var(--muted); }
+    footer { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-top: 1.5rem; }
+    a { color: inherit; }
+    .place { border-bottom: 1px solid var(--line); padding-bottom: 0.7rem; margin: 0 0 0.7rem; }
+    .place:last-child { border: 0; margin: 0; padding: 0; }
+    .meta { display: flex; justify-content: space-between; font-size: 0.9rem; }
+    .meta span:last-child { font-variant-numeric: tabular-nums; }
+    @media (min-width: 800px) { h1 { font-size: 3.6rem; } main { padding: 3rem 2rem 4rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <p class="kicker">WoW Forever · патч 1.60 · пре-рейд</p>
+  <h1>Дип Аркан</h1>
+  <p class="lede">Пре-рейд BiS мага по гайду Wowhead от 1 декабря 2026. Отмечай слоты, которые уже закрыты: список и маршрут фарма остаются в этом браузере.</p>
+  <div class="meta" style="margin-top:1.2rem"><span style="color:var(--muted)">Собрано</span><span id="count">0 / 17</span></div>
+  <div class="bar"><span id="fill" style="width:0"></span></div>
+  <div class="row">
+    <button class="seg on" id="alliance" type="button">Альянс</button>
+    <button class="seg" id="horde" type="button">Орда</button>
+    <button class="seg on" id="full" type="button">Полный BiS</button>
+    <button class="seg" id="budget" type="button">Без реалов и экзы</button>
+    <button class="ghost" id="hide" type="button">Скрыть собранное</button>
+    <button class="ghost" id="reset" type="button">Сбросить отметки</button>
+  </div>
+  <section class="panel">
+    <h2>Приоритет статов</h2>
+    <p class="src">Кап попадания 17%. В сборке 35/13/3 таланты дают 6%, с шмота и чар нужно около 11%. Дальше по Method: сила заклинаний важнее крита.</p>
+    <ol class="stats">
+      <li><b>1</b> Попадание</li>
+      <li><b>2</b> Сила заклинаний</li>
+      <li><b>3</b> Крит</li>
+      <li><b>4</b> Пробивание</li>
+      <li><b>5</b> Скорость</li>
+      <li><b>6</b> Интеллект</li>
+    </ol>
+  </section>
+  <section class="list" id="list"></section>
+  <section class="panel">
+    <h2>Куда дальше</h2>
+    <div id="route"></div>
+  </section>
+  <footer>Предметы ведут на Wowhead Forever: иконка, русское имя и статы подтягиваются их виджетом. Список Foolipe от 1 декабря 2026, сверен с Method. У Method второй аксессуар — Weakness Analyzer за 125 реалов, он стоит заменой у Глаза зверя.</footer>
+</main>
+<script>
+const KEY = "deep-arcane-bis-pages-v1";
+const focus = "Arcanum of Focus";
+const kit = "Mystic Rugged Armor Kit";
+const slots = [
+  ["head","Голова",226935,"Sorcerer's Crown","Финал цепочки T0.5, квест Saving the Best for Last.","Цепочка T0.5","квест",22267,"Spellweaver's Turban","Генерал Драккисат, Верхний Чёрный пик.",focus],
+  ["neck","Шея",22403,"Nacreous Shell Necklace","Мастер-канонир Вилли, Стратхольм, главные ворота.","Стратхольм","данж",12103,"Star of Mystaria","Балназзар, Стратхольм.","Enchant Necklace - Spell Power"],
+  ["shoulder","Плечи",226936,"Sorcerer's Mantle","Квест Anthion's Parting Words, цепочка T0.5.","Цепочка T0.5","квест",19050,"Mantle of the Timbermaw","Портняжное дело, репутация Древобрюхов.",""],
+  ["back","Спина",272411,"Arcanoweave Cloak","Пикс Ксиззикс, Тернистая долина. 75 Tarnished Undermine Real.","Пикс Ксиззикс","реалы",15421,"Shroud of the Exile","Квест In Dreams, Западные Чумные земли.",""],
+  ["chest","Грудь",14152,"Robe of the Archmage","Портняжное дело, персональный при создании.","Портняжное дело","крафт",13314,"Alanna's Embrace","Рас Ледяной Шепот, Некроситет.",kit],
+  ["wrist","Запястья",226929,"Sorcerer's Bindings","Квест An Earnest Proposition, начало T0.5.","Цепочка T0.5","квест",18497,"Sublime Wristguards","Страж Мол'дар, Забытый город: север.","Enchant Bracer - Greater Spellpower"],
+  ["hands","Кисти",226930,"Sorcerer's Gauntlets","Квест Just Compensation, цепочка T0.5.","Цепочка T0.5","квест",14146,"Gloves of Spell Mastery","Портняжное дело.","Mystic Rugged Armor Kit"],
+  ["waist","Пояс",18405,"Belt of the Archmage","Портняжное дело, можно купить с рук.","Портняжное дело","крафт",11662,"Ban'thok Sash","Ок'тор Разрушитель, Глубины Чёрной горы.",""],
+  ["legs","Ноги",226933,"Sorcerer's Leggings","Квест Anthion's Parting Words, цепочка T0.5.","Цепочка T0.5","квест",13170,"Skyshroud Leggings","Вождь Омокк, Нижний Чёрный пик.",focus],
+  ["feet","Ступни",226931,"Sorcerer's Sandals","Квест Anthion's Parting Words, цепочка T0.5.","Цепочка T0.5","квест",22231,"Kayser's Boots of Precision","Воевода Вун, Нижний Чёрный пик.",kit],
+  ["ring1","Палец",272406,"Channeler's Ring","Пикс Ксиззикс. 75 Tarnished Undermine Real.","Пикс Ксиззикс","реалы",22339,"Rune Band of Wizardry","Лорд Вальтхалак, Верхний Чёрный пик.",""],
+  ["ring2","Палец",12543,"Songstone of Ironforge","Квест The Princess's Surprise, Глубины Чёрной горы.","Глубины Чёрной горы","квест",22339,"Rune Band of Wizardry","Лорд Вальтхалак, Верхний Чёрный пик.",""],
+  ["trinket1","Аксессуар",13968,"Eye of the Beast","Квест на финал Верхнего Чёрного пика.","Верхний Чёрный пик","квест",272438,"Weakness Analyzer","Пикс Ксиззикс, 125 реалов. У Method этот слот отдан ему.",""],
+  ["trinket2","Аксессуар",22268,"Draconic Infused Emblem","Генерал Драккисат, Верхний Чёрный пик.","Верхний Чёрный пик","данж",18468,"Royal Seal of Eldre'Thalas","Квест The Arcanist's Cookbook, Забытый город.",""],
+  ["main","Правая рука",22383,"Sageblade","Кузнечное дело, персональный при надевании.","Кузнечное дело","крафт",13964,"Witchblade","Даркмастер Гандлинг, Некроситет.","Enchant Weapon - Revelation"],
+  ["off","Левая рука",19315,"Therazane's Touch","Превознесение в Альтеракской долине. Самый долгий слот.","Альтеракская долина","репутация",18316,"Obsidian Bauble","Пузиллин, Забытый город: восток.","Enchant Off-Hand - Wisdom"],
+  ["wand","Жезл",13938,"Bonecreeper Stylus","Даркмастер Гандлинг, Некроситет.","Некроситет","данж",18761,"Oblivion's Touch","Рыцарь смерти Темный Жнец, Некроситет.",""]
+];
+let state = { owned: {}, faction: "alliance", mode: "full", hide: false };
+try { state = Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const $ = (id) => document.getElementById(id);
+function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+function resolved() {
+  return slots.map((s) => {
+    const row = { key:s[0], slot:s[1], id:s[2], name:s[3], source:s[4], place:s[5], tag:s[6], altId:s[7], alt:s[8], altSrc:s[9], enchant:s[10] };
+    const horde = state.faction === "horde";
+    const budget = state.mode === "budget";
+    if (row.key === "head") row.source += horde ? " Сдаёшь Моквару в Оргриммаре." : " Сдаёшь Делиане в Стальгорне.";
+    if (row.key === "trinket1") row.source = horde ? "Квест For The Horde!, финал Верхнего Чёрного пика." : "Квест General Drakkisath's Demise, финал Верхнего Чёрного пика.";
+    if (row.key === "ring2" && horde) { row.id = 12545; row.name = "Eye of Orgrimmar"; row.source = "Квест The Princess Saved?, Глубины Чёрной горы."; }
+    if (row.key === "off" && !budget) row.source = horde ? "Превознесение у Клана Северного Волка. Самый долгий слот." : "Превознесение у Стражи Грозовой Вершины. Самый долгий слот.";
+    if (budget && ["back","ring1","main","off"].includes(row.key)) {
+      const swap = { id: row.id, name: row.name, source: row.source, place: row.place, tag: row.tag };
+      row.id = row.altId; row.name = row.alt; row.source = row.altSrc;
+      row.place = row.key === "back" ? "Западные Чумные земли" : row.key === "ring1" ? "Верхний Чёрный пик" : row.key === "main" ? "Некроситет" : "Забытый город";
+      row.tag = row.key === "back" ? "квест" : row.key === "off" || row.key === "main" || row.key === "ring1" ? "данж" : row.tag;
+      row.altId = swap.id; row.alt = swap.name; row.altSrc = "Полный BiS. " + swap.source;
+      if (row.key === "off") row.enchant = "";
+    }
+    return row;
+  });
+}
+function link(id, name) {
+  return `<a href="https://www.wowhead.com/forever/item=${id}">${name}</a>`;
+}
+function render() {
+  const rows = resolved();
+  const owned = rows.filter((r) => state.owned[r.key]).length;
+  $("count").textContent = owned + " / " + rows.length;
+  $("fill").style.width = (owned / rows.length * 100) + "%";
+  $("alliance").classList.toggle("on", state.faction === "alliance");
+  $("horde").classList.toggle("on", state.faction === "horde");
+  $("full").classList.toggle("on", state.mode === "full");
+  $("budget").classList.toggle("on", state.mode === "budget");
+  $("hide").textContent = state.hide ? "Показать собранное" : "Скрыть собранное";
+  const shown = state.hide ? rows.filter((r) => !state.owned[r.key]) : rows;
+  $("list").innerHTML = shown.map((r) => {
+    const have = !!state.owned[r.key];
+    return `<article class="card"><button class="mark${have ? " on" : ""}" data-key="${r.key}" type="button" aria-pressed="${have}"><i>✓</i></button><div class="body"><p class="slot">${r.slot}<span class="tag">${r.tag}</span></p><div class="${have ? "have" : ""}">${link(r.id, r.name)}</div><p class="src">${r.source}</p>${r.enchant ? `<p class="ench">Чары: ${r.enchant}</p>` : ""}<p class="alt">Замена: ${link(r.altId, r.alt)}. ${r.altSrc}</p></div></article>`;
+  }).join("") || `<p class="src">Все отмеченные слоты скрыты.</p>`;
+  const groups = new Map();
+  rows.forEach((r) => {
+    if (state.owned[r.key]) return;
+    const list = groups.get(r.place) || [];
+    list.push(r.slot);
+    groups.set(r.place, list);
+  });
+  const route = [...groups.entries()].sort((a, b) => b[1].length - a[1].length);
+  $("route").innerHTML = route.length ? route.map(([place, names]) => `<p class="place"><b>${place}</b><br><span class="src">${names.join(" · ")} · ${names.length}</span></p>`).join("") : `<p class="src">Список закрыт. Рейдов на 1.60 ещё нет, так что это потолок до первого замка.</p>`;
+  if (window.$WowheadPower) window.$WowheadPower.refreshLinks();
+  save();
+}
+document.body.addEventListener("click", (event) => {
+  const key = event.target.closest("[data-key]");
+  if (!key) return;
+  state.owned[key.dataset.key] = !state.owned[key.dataset.key];
+  render();
+});
+$("alliance").onclick = () => { state.faction = "alliance"; render(); };
+$("horde").onclick = () => { state.faction = "horde"; render(); };
+$("full").onclick = () => { state.mode = "full"; render(); };
+$("budget").onclick = () => { state.mode = "budget"; render(); };
+$("hide").onclick = () => { state.hide = !state.hide; render(); };
+$("reset").onclick = () => { state.owned = {}; render(); };
+render();
+</script>
+</body>
+</html>
