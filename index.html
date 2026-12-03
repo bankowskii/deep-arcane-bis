@@ -1,1 +1,266 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дейдара Тсукури — Deep Arcane Mage | WoW Forever Armory Style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0e14;
+  --bg2: #121722;
+  --panel: #161d2b;
+  --panel2: #1c2536;
+  --border: #2c3a55;
+  --gold: #c9a227;
+  --gold-bright: #e8c547;
+  --blue: #5b9cff;
+  --text: #e8e6e3;
+  --muted: #8a93a6;
+  --green: #3dd68c;
+  --orange: #f0a050;
+  --red: #e85d5d;
+  --undead: #8b6b9e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.5;
+  background-image: radial-gradient(ellipse at top, #1a2333 0%, #0b0e14 70%);
+  min-height: 100vh;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { color: var(--gold-bright); }
+
+.armory-header {
+  background: linear-gradient(180deg, #1a2233 0%, #0f1520 100%);
+  border-bottom: 2px solid var(--gold);
+  padding: 1.2rem 1rem;
+  text-align: center;
+}
+.armory-header h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  color: var(--gold-bright);
+  letter-spacing: 1px;
+  text-shadow: 0 0 20px rgba(201,162,39,.3);
+}
+.char-meta { margin-top: .4rem; color: var(--muted); font-size: .95rem; }
+.char-meta span { color: var(--gold); font-weight: 600; }
+.undead-badge {
+  display: inline-block;
+  background: rgba(139,107,158,.2);
+  color: #c9a8e0;
+  border: 1px solid #8b6b9e;
+  padding: .15rem .6rem;
+  border-radius: 4px;
+  font-size: .8rem;
+  margin-left: .5rem;
+}
+.nav {
+  display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center;
+  padding: .7rem; background: rgba(11,14,20,.95);
+  border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100;
+}
+.nav a { color: var(--muted); padding: .4rem .9rem; border-radius: 4px; border: 1px solid transparent; font-size: .85rem; }
+.nav a:hover, .nav a.active { color: var(--gold-bright); border-color: var(--gold); background: rgba(201,162,39,.08); }
+.container { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem; }
+.char-sheet {
+  display: grid; grid-template-columns: 1fr 280px 1fr; gap: 1.5rem;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+  padding: 1.5rem; margin-bottom: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,.4);
+}
+@media (max-width: 900px) { .char-sheet { grid-template-columns: 1fr; } }
+.slots-left, .slots-right { display: flex; flex-direction: column; gap: .6rem; }
+.slot {
+  display: flex; align-items: center; gap: .7rem;
+  background: #0e141f; border: 1px solid var(--border); border-radius: 6px; padding: .5rem .7rem;
+}
+.slot:hover { border-color: var(--gold); }
+.slot-icon {
+  width: 40px; height: 40px; border-radius: 4px; border: 2px solid #4a5a7a;
+  background: #1a2233 center/cover no-repeat; flex-shrink: 0;
+}
+.slot-icon.rare { border-color: #0070dd; }
+.slot-info { flex: 1; min-width: 0; }
+.slot-name { font-weight: 600; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slot-source { font-size: .75rem; color: var(--muted); }
+.portrait-area { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.portrait {
+  width: 180px; height: 220px;
+  background: linear-gradient(180deg, #2a1a3a 0%, #1a0e20 100%);
+  border: 3px solid var(--gold); border-radius: 8px; margin-bottom: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; color: var(--undead); box-shadow: 0 0 30px rgba(201,162,39,.2);
+}
+.portrait-label { color: var(--gold); font-family: 'Cinzel', serif; font-size: 1.1rem; }
+.stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .7rem; margin-bottom: 1.5rem; }
+.stat-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 6px; padding: .8rem; text-align: center; }
+.stat-box .val { font-size: 1.4rem; font-weight: 700; color: var(--gold-bright); }
+.stat-box .lbl { font-size: .75rem; color: var(--muted); text-transform: uppercase; }
+.section { margin-bottom: 2.5rem; }
+.section h2 { font-family: 'Cinzel', serif; color: var(--gold); border-bottom: 1px solid var(--border); padding-bottom: .4rem; margin-bottom: 1rem; font-size: 1.3rem; }
+.gear-list { display: flex; flex-direction: column; gap: .5rem; }
+.gear-card { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: .7rem 1rem; display: grid; grid-template-columns: 36px 1fr auto; gap: .8rem; align-items: center; }
+.gear-card:hover { border-color: var(--blue); }
+.gear-card img { width: 32px; height: 32px; border-radius: 3px; }
+.diff { font-size: .7rem; padding: .2rem .5rem; border-radius: 4px; font-weight: 600; }
+.diff-easy { background: rgba(61,214,140,.15); color: var(--green); }
+.diff-mid { background: rgba(240,160,80,.15); color: var(--orange); }
+.diff-hard { background: rgba(232,93,93,.15); color: var(--red); }
+.note { background: rgba(91,156,255,.08); border-left: 3px solid var(--blue); padding: .9rem 1rem; border-radius: 0 6px 6px 0; margin: 1rem 0; color: #c5d0e0; }
+.priority { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem; }
+.priority ol, .priority ul { padding-left: 1.3rem; }
+.priority li { margin: .4rem 0; }
+.calc-box { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem; }
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem; margin-bottom: 1rem; }
+.calc-grid input { width: 100%; background: #0e141f; border: 1px solid var(--border); color: var(--text); padding: .5rem; border-radius: 4px; }
+.calc-grid input:focus { outline: none; border-color: var(--gold); }
+button.calc-btn { background: linear-gradient(180deg, #c9a227, #a8841a); color: #1a1408; border: none; padding: .6rem 1.4rem; border-radius: 4px; font-weight: 700; cursor: pointer; font-family: 'Cinzel', serif; }
+button.calc-btn:hover { filter: brightness(1.1); }
+.calc-result { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .7rem; margin-top: 1rem; }
+.stat-pill { background: #0e141f; border: 1px solid var(--border); border-radius: 6px; padding: .7rem; }
+.ok { color: var(--green); } .warn { color: var(--orange); } .bad { color: var(--red); }
+@media (max-width: 640px) { .gear-card { grid-template-columns: 32px 1fr; } .diff { grid-column: 2; margin-top: .3rem; } .portrait { width: 140px; height: 170px; } }
+</style>
+</head>
+<body>
+<header class="armory-header">
+  <h1>Дейдара Тсукури</h1>
+  <div class="char-meta"><span>52</span> Undead Mage <span class="undead-badge">Deep Arcane</span> · <PONOC> · EU PvP</div>
+</header>
+<nav class="nav">
+  <a href="#sheet">Персонаж</a>
+  <a href="#personal">Рекомендации</a>
+  <a href="#calc">Калькулятор</a>
+  <a href="#head">Голова</a>
+  <a href="#neck">Шея</a>
+  <a href="#shoulder">Плечи</a>
+  <a href="#back">Плащ</a>
+  <a href="#chest">Грудь</a>
+  <a href="#priority">Приоритет</a>
+</nav>
+<div class="container">
+<section id="sheet" class="section">
+  <h2>Лист персонажа</h2>
+  <div class="stats-bar">
+    <div class="stat-box"><div class="val">282</div><div class="lbl">Intellect</div></div>
+    <div class="stat-box"><div class="val">3%</div><div class="lbl">Crit</div></div>
+    <div class="stat-box"><div class="val">5 040</div><div class="lbl">Mana</div></div>
+    <div class="stat-box"><div class="val">2 282</div><div class="lbl">Health</div></div>
+    <div class="stat-box"><div class="val">154</div><div class="lbl">Spirit</div></div>
+  </div>
+  <div class="char-sheet">
+    <div class="slots-left">
+      <div class="slot"><div class="slot-icon rare" style="background-image:url('https://wow.zamimg.com/images/wow/icons/large/inv_crown_01.jpg')"></div><div class="slot-info"><div class="slot-name"><a href="https://www.wowhead.com/forever/item=10751" target="_blank">Gemburst Circlet</a></div><div class="slot-source">Head · Rare · +17 Int</div></div></div>
+      <div class="slot"><div class="slot-icon rare" style="background-image:url('https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_necklace_04.jpg')"></div><div class="slot-info"><div class="slot-name"><a href="https://www.wowhead.com/forever/item=20037" target="_blank">Arcane Crystal Pendant</a></div><div class="slot-source">Neck · +16 SP · Отличный слот</div></div></div>
+      <div class="slot"><div class="slot-icon rare" style="background-image:url('https://wow.zamimg.com/images/wow/icons/large/inv_shoulder_14.jpg')"></div><div class="slot-info"><div class="slot-name"><a href="https://www.wowhead.com/forever/item=13013" target="_blank">Elder Wizard's Mantle</a></div><div class="slot-source">Shoulders · +20 Int · +11 SP</div></div></div>
+      <div class="slot"><div class="slot-icon" style="background-image:url('https://wow.zamimg.com/images/wow/icons/large/inv_misc_cape_18.jpg')"></div><div class="slot-info"><div class="slot-name">Gryphon Cloak of the Sorcerer</div><div class="slot-source">Back · Uncommon</div></div></div>
+      <div class="slot"><div class="slot-icon" style="background-image:url('https://wow.zamimg.com/images/wow/icons/large/inv_chest_cloth_07.jpg')"></div><div class="slot-info"><div class="slot-name">Opulent Robes of the Sorcerer</div><div class="slot-source">Chest · Uncommon</div></div></div>
+    </div>
+    <div class="portrait-area"><div class="portrait">☠</div><div class="portrait-label">Undead Mage</div><div style="margin-top:.5rem; font-size:.85rem; color:var(--muted);">Arcane 34 / Fire 11 / Frost 3</div></div>
+    <div class="slots-right">
+      <div class="slot"><div class="slot-icon" style="background-image:url('https://wow.zamimg.com/images/wow/icons/large/inv_weapon_shortblade_05.jpg')"></div><div class="slot-info"><div class="slot-name">Glacial Spike</div><div class="slot-source">Main Hand</div></div></div>
+      <div class="slot"><div class="slot-icon" style="background-image:url('https://wow.zamimg.com/images/wow/icons/large/inv_misc_book_09.jpg')"></div><div class="slot-info"><div class="slot-name">Personal Spellbook</div><div class="slot-source">Off Hand</div></div></div>
+      <div class="slot"><div class="slot-icon" style="background-image:url('https://wow.zamimg.com/images/wow/icons/large/inv_wand_01.jpg')"></div><div class="slot-info"><div class="slot-name">Icefury Wand</div><div class="slot-source">Ranged</div></div></div>
+      <div class="slot"><div class="slot-icon" style="background-image:url('https://wow.zamimg.com/images/wow/icons/large/inv_jewelry_ring_03.jpg')"></div><div class="slot-info"><div class="slot-name">Lagrave's Seal + Flamestarter's Signet</div><div class="slot-source">Rings</div></div></div>
+      <div class="slot"><div class="slot-icon" style="background-image:url('https://wow.zamimg.com/images/wow/icons/large/inv_misc_gem_ruby_01.jpg')"></div><div class="slot-info"><div class="slot-name">Fire Ruby + Gnomish Cloaking Device</div><div class="slot-source">Trinkets</div></div></div>
+    </div>
+  </div>
+</section>
+<section id="personal" class="section">
+  <h2>Персональные рекомендации</h2>
+  <div class="note"><strong>Таланты:</strong> Arcane 34 очка — отличная база (Arcane Blast, Presence of Mind, Arcane Power, Arcane Instability, Arcane Mind, Arcane Concentration 5/5). Менять почти ничего не нужно.<br><strong>Главные проблемы:</strong> очень мало Spell Power на шмоте и почти нулевой Hit. Crit 3% тоже низкий.</div>
+  <div class="priority"><strong>Приоритет апгрейдов:</strong><ol><li><strong>Hit до ~11% с шмота</strong> — ищи +1% Hit на плаще, наручах, перчатках, кольцах и тринкетах.</li><li><strong>Spell Power</strong> — заменяй of the Sorcerer / Owl на куски с явным SP (T0.5, крафт, репутация, Pix Xizzix).</li><li>Шея уже сильная — <strong>Arcane Crystal Pendant</strong> (+16 SP). Оставь.</li><li>Профессии Engineering 300 + Alchemy 300 — используй на полную (Arcanite, зелья, гранаты).</li></ol></div>
+</section>
+<section id="calc" class="section">
+  <h2>Калькулятор статов</h2>
+  <div class="note">Хит-кап на рейд-боссов: 17%. Таланты Аркан дают 6%. С шмота нужно ≈11%. SP — главный стат, Intellect даёт и SP (через Arcane Blast), и ману.</div>
+  <div class="calc-box">
+    <div class="calc-grid">
+      <div><label>Spell Hit с шмота (%)</label><input type="number" id="hit" value="0" step="0.1" min="0"></div>
+      <div><label>Таланты Hit (%)</label><input type="number" id="hitTalent" value="6" step="1" min="0"></div>
+      <div><label>Spell Power</label><input type="number" id="sp" value="80" step="1" min="0"></div>
+      <div><label>Crit (%)</label><input type="number" id="crit" value="3" step="0.1" min="0"></div>
+      <div><label>Intellect</label><input type="number" id="int" value="282" step="1" min="0"></div>
+    </div>
+    <button class="calc-btn" onclick="calc()">Посчитать</button>
+    <div class="calc-result" id="result"></div>
+  </div>
+</section>
+<section id="head" class="section">
+  <h2>Голова — BiS пре-рейд</h2>
+  <div class="gear-list">
+    <div class="gear-card"><div>1</div><div><a href="https://www.wowhead.com/forever/item=226935" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_helmet_53.jpg" alt=""> Корона чародея</a><div style="font-size:.8rem;color:var(--muted);">Квест T0.5 «Сохраняя лучшее напоследок»</div></div><span class="diff diff-hard">Сложно</span></div>
+    <div class="gear-card"><div>2</div><div><a href="https://www.wowhead.com/forever/item=22267" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_helmet_11.jpg" alt=""> Тюрбан заклинателя</a><div style="font-size:.8rem;color:var(--muted);">Генерал Драккисат (ВПЧГ)</div></div><span class="diff diff-mid">Средне</span></div>
+    <div class="gear-card"><div>3</div><div><a href="https://www.wowhead.com/forever/item=12752" target="_blank">Багровая фетровая шляпа</a><div style="font-size:.8rem;color:var(--muted);">Магистр Бартилас (Стратхольм)</div></div><span class="diff diff-mid">Средне</span></div>
+  </div>
+</section>
+<section id="neck" class="section">
+  <h2>Шея</h2>
+  <div class="gear-list">
+    <div class="gear-card"><div>1</div><div><a href="https://www.wowhead.com/forever/item=22403" target="_blank"><img src="https://wow.zamimg.com/images/wow/icons/medium/inv_jewelry_necklace_04.jpg" alt=""> Ожерелье из перламутровой раковины</a><div style="font-size:.8rem;color:var(--muted);">Мастер-канонир Вилли (Стратхольм Living)</div></div><span class="diff diff-mid">Средне</span></div>
+    <div class="gear-card"><div>2</div><div><a href="https://www.wowhead.com/forever/item=12103" target="_blank">Звезда Мистарии</a><div style="font-size:.8rem;color:var(--muted);">Балназзар (Стратхольм)</div></div><span class="diff diff-mid">Средне</span></div>
+    <div class="gear-card"><div>3</div><div><a href="https://www.wowhead.com/forever/item=20037" target="_blank">Arcane Crystal Pendant (у тебя уже есть)</a><div style="font-size:.8rem;color:var(--muted);">Квест Destroy Morphaz · +16 SP</div></div><span class="diff diff-easy">Уже есть</span></div>
+  </div>
+</section>
+<section id="shoulder" class="section">
+  <h2>Плечи</h2>
+  <div class="gear-list">
+    <div class="gear-card"><div>1</div><div><a href="https://www.wowhead.com/forever/item=226936" target="_blank">Наплечье чародея</a><div style="font-size:.8rem;color:var(--muted);">Квест T0.5</div></div><span class="diff diff-hard">Сложно</span></div>
+    <div class="gear-card"><div>2</div><div><a href="https://www.wowhead.com/forever/item=19050" target="_blank">Мантия Древобрюхов</a><div style="font-size:.8rem;color:var(--muted);">Портняжное дело 290</div></div><span class="diff diff-easy">Легко</span></div>
+    <div class="gear-card"><div>3</div><div><a href="https://www.wowhead.com/forever/item=18681" target="_blank">Погребальная шаль</a><div style="font-size:.8rem;color:var(--muted);">Инструктор Малисия (Некроситет)</div></div><span class="diff diff-mid">Средне</span></div>
+  </div>
+</section>
+<section id="back" class="section">
+  <h2>Плащ</h2>
+  <div class="gear-list">
+    <div class="gear-card"><div>1</div><div><a href="https://www.wowhead.com/forever/item=272411" target="_blank">Плащ из тайноткани</a><div style="font-size:.8rem;color:var(--muted);">Пикс Ксиззикс — 75 реалов</div></div><span class="diff diff-mid">Средне</span></div>
+    <div class="gear-card"><div>2</div><div><a href="https://www.wowhead.com/forever/item=18339" target="_blank">Плащ заклинателя духов</a><div style="font-size:.8rem;color:var(--muted);">Магистр Календрис (ЗГ Запад)</div></div><span class="diff diff-mid">Средне</span></div>
+    <div class="gear-card"><div>3</div><div><a href="https://www.wowhead.com/forever/item=18511" target="_blank">Шкура дикого зверя</a><div style="font-size:.8rem;color:var(--muted);">Кожевничество</div></div><span class="diff diff-mid">Средне</span></div>
+  </div>
+</section>
+<section id="chest" class="section">
+  <h2>Грудь</h2>
+  <div class="gear-list">
+    <div class="gear-card"><div>1</div><div><a href="https://www.wowhead.com/forever/item=14152" target="_blank">Одеяние архимага</a><div style="font-size:.8rem;color:var(--muted);">Портняжное дело 295</div></div><span class="diff diff-mid">Средне</span></div>
+    <div class="gear-card"><div>2</div><div><a href="https://www.wowhead.com/forever/item=226932" target="_blank">Одеяния чародея</a><div style="font-size:.8rem;color:var(--muted);">Квест T0.5</div></div><span class="diff diff-hard">Сложно</span></div>
+    <div class="gear-card"><div>3</div><div><a href="https://www.wowhead.com/forever/item=13314" target="_blank">Объятия Аланны</a><div style="font-size:.8rem;color:var(--muted);">Рас Снегошепот (Некроситет)</div></div><span class="diff diff-mid">Средне</span></div>
+  </div>
+</section>
+<section id="priority" class="section">
+  <h2>Общий приоритет сбора</h2>
+  <div class="priority"><ol><li>Закрыть Hit (цель ~11% с шмота).</li><li>Собрать T0.5 Sorcerer's (Корона, Наплечье, Наручи, Перчатки, Одеяния) — сильный сет под Arcane.</li><li>Крафт: Одеяние архимага, Пояс архимага, Перчатки мастерства заклинаний.</li><li>Pix Xizzix: Плащ из тайноткани и другие куски за реалы.</li><li>Репутационные и данжевые куски с высоким SP.</li></ol></div>
+</section>
+</div>
+<script>
+function calc() {
+  const hit = parseFloat(document.getElementById('hit').value) || 0;
+  const talent = parseFloat(document.getElementById('hitTalent').value) || 0;
+  const sp = parseFloat(document.getElementById('sp').value) || 0;
+  const crit = parseFloat(document.getElementById('crit').value) || 0;
+  const intel = parseFloat(document.getElementById('int').value) || 0;
+  const totalHit = hit + talent;
+  const hitNeed = 17 - totalHit;
+  const hitStatus = totalHit >= 17 ? 'ok' : (totalHit >= 14 ? 'warn' : 'bad');
+  const hitText = totalHit >= 17 ? 'Кап закрыт' : `Нужно ещё ${hitNeed.toFixed(1)}%`;
+  const spStatus = sp >= 320 ? 'ok' : (sp >= 200 ? 'warn' : 'bad');
+  const spText = sp >= 320 ? 'Отлично для пре-рейда' : (sp >= 200 ? 'Нормально, можно лучше' : 'Маловато');
+  const critStatus = crit >= 12 ? 'ok' : (crit >= 8 ? 'warn' : 'bad');
+  const critText = crit >= 12 ? 'Хороший крит' : (crit >= 8 ? 'Приемлемо' : 'Низкий крит');
+  const intStatus = intel >= 250 ? 'ok' : (intel >= 180 ? 'warn' : 'bad');
+  const intText = intel >= 250 ? 'Сильный Int' : (intel >= 180 ? 'Нормально' : 'Маловато');
+  document.getElementById('result').innerHTML = `
+    <div class="stat-pill"><div class="lbl">Hit (всего)</div><div class="val" style="font-size:1.2rem;font-weight:700">${totalHit.toFixed(1)}%</div><div class="${hitStatus}">${hitText}</div></div>
+    <div class="stat-pill"><div class="lbl">Spell Power</div><div class="val" style="font-size:1.2rem;font-weight:700">${sp}</div><div class="${spStatus}">${spText}</div></div>
+    <div class="stat-pill"><div class="lbl">Crit</div><div class="val" style="font-size:1.2rem;font-weight:700">${crit.toFixed(1)}%</div><div class="${critStatus}">${critText}</div></div>
+    <div class="stat-pill"><div class="lbl">Intellect</div><div class="val" style="font-size:1.2rem;font-weight:700">${intel}</div><div class="${intStatus}">${intText}</div></div>
+  `;
+}
+calc();
+</script>
+</body>
+</html>
